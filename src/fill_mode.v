@@ -1,11 +1,11 @@
 // Fill mode controller.
-// Select button toggles fill mode on/off.
+// Green+Blue combo toggles fill mode on/off.
 // B button sets corners for filled rectangle.
 
 module fill_mode (
     input  wire       clk,
     input  wire       rst_n,
-    input  wire       btn_mode,      // Toggle fill mode (Select)
+    input  wire       btn_mode,      // Toggle fill mode (Green+Blue combo)
     input  wire       btn_point,     // Set corner (A button)
     input  wire [7:0] x_pos,
     input  wire [7:0] y_pos,

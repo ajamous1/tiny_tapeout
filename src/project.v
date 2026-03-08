@@ -47,7 +47,7 @@ module tt_um_example (
 
     fill_mode fill_mode_inst (
         .clk(clk), .rst_n(rst_n),
-        .btn_mode(gp_select),
+        .btn_mode(gp_y && gp_x),
         .btn_point(gp_b),
         .x_pos(x_pos), .y_pos(y_pos),
         .fill_active(fill_active_wire),
@@ -63,6 +63,7 @@ module tt_um_example (
     // A = Red, Y = Green, X = Blue
     reg a_prev, y_prev, x_prev;
     reg sw_red, sw_green, sw_blue, brush_mode;
+    reg select_prev;
     
     // Combo detection for undo/redo
     wire undo_combo = gp_l && gp_r;
@@ -75,14 +76,19 @@ module tt_um_example (
             sw_red <= 1'b0; sw_green <= 1'b0; sw_blue <= 1'b0;
             brush_mode <= 1'b1;
             undo_prev <= 1'b0; redo_prev <= 1'b0;
+            select_prev <= 1'b0;
         end else begin
             a_prev <= gp_a; y_prev <= gp_y; x_prev <= gp_x;
             undo_prev <= undo_combo; redo_prev <= redo_combo;
+            select_prev <= gp_select;
             
             // A = Red, Y = Green, X = Blue
             if (gp_a && !a_prev) sw_red <= ~sw_red;
             if (gp_y && !y_prev) sw_green <= ~sw_green;
             if (gp_x && !x_prev) sw_blue <= ~sw_blue;
+            
+            if (gp_select && !select_prev)
+                brush_mode <= ~brush_mode;
         end
     end
     
