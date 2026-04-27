@@ -29,7 +29,7 @@ make -B MODULE=test_comprehensive
 ```
 
 ### Run gate-level simulation:
-First harden your project and copy `../runs/wokwi/results/final/verilog/gl/tt_um_example.v` to `gate_level_netlist.v`.
+First harden your project and copy `../runs/wokwi/results/final/verilog/gl/tt_um_canvas.v` to `gate_level_netlist.v`.
 
 Then run:
 ```sh
